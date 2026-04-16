@@ -1,0 +1,25 @@
+{% macro title(value) %}
+
+    <h1>{{ value }} pages </h1>
+
+{% endmacro %}  
+
+{% macro input_field(name, type='text', placeholder='') %}
+
+    <label >{{ name |title }}</label>
+    <input type="{{ type }}"  placeholder="{{ placeholder }}">
+    <br><br>
+{% endmacro %}  
+
+{% macro card(name,role)%}
+
+    <div>
+        <h1>Name:{{ name }}</h1>
+        <h2>Role:{{ role }}</h2>
+        <div>
+            <h1>project<h1>
+             {{caller()}}
+        </div>
+    </div>
+
+{% endmacro %}

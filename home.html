@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% import 'macros.html' as element %}
+
+{% block content %}
+  {{ element.title('home') }}
+  <h1>Details List</h1>
+
+  {% if details %}
+    <ul>
+      {% for detail in details %}
+        <li>Name: {{ detail.name }}, Age: {{ detail.age }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No details found. Add some data to the database.</p>
+  {% endif %}
+  {% include 'channel_name.html' %}
+  <p>{{ language }}</p>
+
+  {% if language == 'Python' %}
+    <p>This is a python project</p>
+  {% elif language == 'javascript' %}
+    <p>This is a JavaScript project</p>
+  {% else %}
+    <p>This is not a python or JavaScript project</p>
+  {% endif %}
+
+  <p>{{ project_name }}</p>
+  <h1>{{ numbers }}</h1>
+
+  <ul>
+    {% for num in numbers %}
+      <li>this is the number: {{ num }}</li>
+    {% endfor %}
+  </ul>
+
+  <!-- alt text updated for accessibility -->
+
+  <img src="{{ url_for('static', filename='images/images.jpeg') }}" alt="A vibrant" />
+{% endblock %}

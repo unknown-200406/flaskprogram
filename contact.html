@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% import 'macros.html' as element %}
+{%block content%}
+    <h1>Hello World this is a contact page</h1>
+    {% include 'channel_name.html'%}
+    <form action="">
+
+        {{element.input_field('username')}}
+        {{element.input_field('userpassword',type='password',placeholder='enter your password')}}
+        {{element.input_field('fullname',placeholder='enter your full name')}}
+       
+    </form>
+
+    {% call element.card("John Doe","Software Engineer")%}
+    <ul>
+        <li>Project 1</li>
+        <li>Project 2</li>
+        <li>Project 3</li>
+    </ul>
+    {% endcall %}
+{% endblock %}

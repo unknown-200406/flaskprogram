@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+
+
+{% block content %}
+<a href={{url_for('details_add')}}>
+    <div class="btn btn-info">Add Details</div>
+</a>
+    <table class="table table-striped table-hover table-bordered">
+        <thead>
+            <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>update</th>
+            <th>delete</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for d in details %}
+            <tr>
+                <td>{{ d.name }}</td>
+                <td>{{ d.age }}</td>
+                <td>
+                    <a href="{{ url_for('details_edit', id=d.id) }}">
+                    <button class="btn btn-warning btn-sm">Edit</button>
+                    </a>
+                </td>
+               
+                <td>
+                    <a href="{{ url_for('details_delete', id=d.id) }}" onclick="return confirm('Are you sure you want to delete this item?')">
+                        <button class="btn btn-danger btn-sm">Delete</button>
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}            
+        </tbody>
+
+    </table>
+  
+{% endblock %}
